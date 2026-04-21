@@ -26,7 +26,6 @@ android_robolectric_test {
     srcs: [
         "src/**/*.java",
     ],
-    java_resource_dirs: ["config"],
     static_libs: [
         "tv-lib-truth",
         "androidx.test.ext.truth",
