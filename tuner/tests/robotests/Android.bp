@@ -26,7 +26,6 @@ android_robolectric_test {
     srcs: [
         "javatests/**/*.java",
     ],
-    java_resource_dirs: ["config"],
     static_libs: [
         "tv-lib-dagger",
         "androidx.test.core",
