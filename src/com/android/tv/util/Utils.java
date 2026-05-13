@@ -471,10 +471,7 @@ public class Utils {
      */
     public static boolean isInGivenDay(long dayToMatchInMillis, long subjectTimeInMillis) {
         TimeZone timeZone = Calendar.getInstance().getTimeZone();
-        long offset = timeZone.getRawOffset();
-        if (timeZone.inDaylightTime(new Date(dayToMatchInMillis))) {
-            offset += timeZone.getDSTSavings();
-        }
+        long offset = timeZone.getOffset(dayToMatchInMillis);
         return Utils.floorTime(dayToMatchInMillis + offset, ONE_DAY_MS)
                 == Utils.floorTime(subjectTimeInMillis + offset, ONE_DAY_MS);
     }
