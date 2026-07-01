@@ -31,7 +31,7 @@ import com.android.tv.tuner.exoplayer.buffer.RecordingSampleBuffer;
 import com.android.tv.tuner.exoplayer.buffer.RecordingSampleBufferFactory;
 import com.android.tv.tuner.exoplayer.buffer.SampleChunkIoHelper;
 import com.android.tv.tuner.exoplayer.buffer.SampleChunkIoHelperFactory;
-import com.android.tv.tuner.source.TunerSourceModule;
+
 import com.android.tv.tuner.tvinput.TunerRecordingSessionExoV2FactoryImpl;
 import com.android.tv.tuner.tvinput.TunerRecordingSessionFactoryImpl;
 import com.android.tv.tuner.tvinput.TunerRecordingSessionWorker;
@@ -56,7 +56,7 @@ import dagger.Provides;
 import com.android.tv.common.flags.TunerFlags;
 
 /** Dagger module for TV Tuners. */
-@Module(includes = {TunerSingletonsModule.class, TunerSourceModule.class})
+@Module(includes = {TunerSingletonsModule.class})
 public abstract class TunerModule {
 
     @Provides

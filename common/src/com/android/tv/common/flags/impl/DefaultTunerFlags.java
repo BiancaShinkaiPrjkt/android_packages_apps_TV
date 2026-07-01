@@ -15,10 +15,15 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 import com.android.tv.common.flags.TunerFlags;
 
 /** Default Flags for Tuner */
 public class DefaultTunerFlags implements TunerFlags {
+
+    @Inject
+    public DefaultTunerFlags() {}
 
     @Override
     public boolean compiled() {

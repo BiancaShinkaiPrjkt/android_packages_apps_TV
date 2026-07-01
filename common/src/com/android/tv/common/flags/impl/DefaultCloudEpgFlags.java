@@ -15,6 +15,8 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 import com.google.common.collect.ImmutableList;
 import com.android.tv.common.flags.proto.TypedFeatures.StringListParam;
 
@@ -22,6 +24,9 @@ import com.android.tv.common.flags.CloudEpgFlags;
 
 /** Default flags for Cloud EPG */
 public final class DefaultCloudEpgFlags implements CloudEpgFlags {
+
+    @Inject
+    public DefaultCloudEpgFlags() {}
 
     private StringListParam mThirdPartyEpgInputCsv =
             StringListParam.newBuilder()
