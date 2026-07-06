@@ -15,6 +15,7 @@
  */
 package com.android.tv.common.flags.impl;
 
+import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 import dagger.Reusable;
@@ -29,47 +30,35 @@ import com.android.tv.common.flags.UiFlags;
 
 /** Provides default flags. */
 @Module
-public class DefaultFlagsModule {
+public interface DefaultFlagsModule {
+
+    @Binds
+    @Reusable
+    BackendKnobsFlags bindBackendKnobsFlags(DefaultBackendKnobsFlags impl);
+
+    @Binds
+    @Reusable
+    CloudEpgFlags bindCloudEpgFlags(DefaultCloudEpgFlags impl);
+
+    @Binds
+    @Reusable
+    DvrFlags bindDvrFlags(DefaultDvrFlags impl);
 
     @Provides
     @Reusable
-    BackendKnobsFlags provideBackendKnobsFlags() {
-        return new DefaultBackendKnobsFlags();
-    }
-
-    @Provides
-    @Reusable
-    CloudEpgFlags provideCloudEpgFlags() {
-        return new DefaultCloudEpgFlags();
-    }
-
-    @Provides
-    @Reusable
-    DvrFlags provideDvrFlags() {
-        return new DefaultDvrFlags();
-    }
-
-    @Provides
-    @Reusable
-    LegacyFlags provideLegacyFlags() {
+    static LegacyFlags provideLegacyFlags() {
         return DefaultLegacyFlags.DEFAULT;
     }
 
-    @Provides
+    @Binds
     @Reusable
-    StartupFlags provideStartupFlags() {
-        return new DefaultStartupFlags();
-    }
+    StartupFlags bindStartupFlags(DefaultStartupFlags impl);
 
-    @Provides
+    @Binds
     @Reusable
-    TunerFlags provideTunerFlags() {
-        return new DefaultTunerFlags();
-    }
+    TunerFlags bindTunerFlags(DefaultTunerFlags impl);
 
-    @Provides
+    @Binds
     @Reusable
-    UiFlags provideUiFlags() {
-        return new DefaultUiFlags();
-    }
+    UiFlags bindUiFlags(DefaultUiFlags impl);
 }

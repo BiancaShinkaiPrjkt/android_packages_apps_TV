@@ -15,10 +15,15 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 import com.android.tv.common.flags.UiFlags;
 
 /** Default Flags for TV app UI */
 public class DefaultUiFlags implements UiFlags {
+
+    @Inject
+    public DefaultUiFlags() {}
 
     @Override
     public boolean compiled() {

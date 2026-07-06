@@ -15,9 +15,14 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 /** Flags for tuning non ui behavior. */
 public final class DefaultDvrFlags
         implements com.android.tv.common.flags.DvrFlags {
+
+    @Inject
+    public DefaultDvrFlags() {}
 
     @Override
     public boolean compiled() {

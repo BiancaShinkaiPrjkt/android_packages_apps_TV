@@ -15,9 +15,14 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 /** Flags for tuning non ui behavior. */
 public final class DefaultBackendKnobsFlags
         implements com.android.tv.common.flags.BackendKnobsFlags {
+
+    @Inject
+    public DefaultBackendKnobsFlags() {}
 
     @Override
     public boolean compiled() {
