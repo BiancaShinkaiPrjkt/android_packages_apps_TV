@@ -15,11 +15,16 @@
  */
 package com.android.tv.common.flags.impl;
 
+import javax.inject.Inject;
+
 import com.android.tv.common.flags.proto.TypedFeatures.StringListParam;
 import com.android.tv.common.flags.StartupFlags;
 
 /** Default {@link StartupFlags} */
 public class DefaultStartupFlags implements StartupFlags {
+
+    @Inject
+    public DefaultStartupFlags() {}
     @Override
     public boolean compiled() {
         return true;

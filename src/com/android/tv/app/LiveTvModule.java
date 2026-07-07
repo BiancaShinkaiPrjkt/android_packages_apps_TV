@@ -26,18 +26,17 @@ import com.android.tv.ui.sidepanel.DeveloperOptionFragment;
 import com.android.tv.util.account.AccountHelper;
 import com.android.tv.util.account.AccountHelperImpl;
 import com.google.common.base.Optional;
+import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 import javax.inject.Singleton;
 
 /** Dagger module for {@link LiveTvApplication}. */
 @Module(includes = {DefaultFlagsModule.class, TvApplicationModule.class})
-class LiveTvModule {
+abstract class LiveTvModule {
 
-    @Provides
-    static AccountHelper providesAccountHelper(AccountHelperImpl impl) {
-        return impl;
-    }
+    @Binds
+    abstract AccountHelper bindsAccountHelper(AccountHelperImpl impl);
 
     @Provides
     static Optional<DeveloperOptionFragment.AdditionalDeveloperItemsFactory>
@@ -46,19 +45,17 @@ class LiveTvModule {
     }
 
     @Provides
-    Optional<BuiltInTunerManager> providesBuiltInTunerManager() {
+    static Optional<BuiltInTunerManager> providesBuiltInTunerManager() {
         return Optional.absent();
     }
 
     @Provides
     @Singleton
-    PerformanceMonitor providesPerformanceMonitor() {
+    static PerformanceMonitor providesPerformanceMonitor() {
         return new StubPerformanceMonitor();
     }
 
-    @Provides
+    @Binds
     @Singleton
-    static EpgReader providesEpgReader(StubEpgReader impl) {
-        return impl;
-    }
+    abstract EpgReader bindsEpgReader(StubEpgReader impl);
 }
