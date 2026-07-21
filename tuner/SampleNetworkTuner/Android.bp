@@ -60,4 +60,8 @@ android_app {
         "--extra-packages",
         "com.android.tv.common",
     ],
+
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
 }
