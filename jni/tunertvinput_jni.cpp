@@ -29,7 +29,6 @@
 #define TS_PAYLOAD_SIZE (TS_PACKET_SIZE * 7) // Fit Ethernet MTU (1500)
 #define READ_TIMEOUT_MS 100
 
-static int sTotalBytesFetched = 0;
 static std::map<jlong, DvbManager *> sDvbManagers;
 
 /*
@@ -176,8 +175,6 @@ JNIEXPORT jint JNICALL Java_com_android_tv_tuner_TunerHal_nativeWriteInBuffer(
   } else if (dataSize < 0) {
     return -1;
   }
-
-  sTotalBytesFetched += dataSize;
 
   env->SetByteArrayRegion(javaBuffer, 0, dataSize, (jbyte *)tsBuffer);
   return dataSize;
