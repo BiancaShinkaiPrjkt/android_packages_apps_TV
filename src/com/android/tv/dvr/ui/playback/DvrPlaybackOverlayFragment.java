@@ -16,6 +16,7 @@
 
 package com.android.tv.dvr.ui.playback;
 
+import android.app.Activity;
 import android.app.Fragment;
 import android.content.Context;
 import android.content.Intent;
@@ -49,6 +50,7 @@ import com.android.tv.dialog.PinDialogFragment;
 import com.android.tv.dvr.DvrDataManager;
 import com.android.tv.dvr.data.RecordedProgram;
 import com.android.tv.dvr.data.SeriesRecording;
+import com.android.tv.dvr.ui.DvrUiHelper;
 import com.android.tv.dvr.ui.SortedArrayAdapter;
 import com.android.tv.dvr.ui.browse.DvrListRowPresenter;
 import com.android.tv.dvr.ui.browse.RecordingCardView;
@@ -140,13 +142,14 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
                         @Override
                         public void onRecordedProgramLoadFinished() {
                             mDvrDataManager.removeRecordedProgramLoadFinishedListener(this);
-                            if (handleIntent(getActivity().getIntent(), true)) {
+                            if (handleIntent(getFragmentIntent(), true)) {
+                                mPinChecked = checkPinChecked(getFragmentIntent());
                                 setUpRows();
-                                preparePlayback(getActivity().getIntent());
+                                preparePlayback(getFragmentIntent());
                             }
                         }
                     });
-        } else if (!handleIntent(getActivity().getIntent(), true)) {
+        } else if (!handleIntent(getFragmentIntent(), true)) {
             return;
         }
         Point size = new Point();
@@ -207,10 +210,7 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
                         updateAspectRatio(videoAspectRatio);
                     }
                 });
-        mPinChecked =
-                getActivity()
-                        .getIntent()
-                        .getBooleanExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_PIN_CHECKED, false);
+        mPinChecked = checkPinChecked(getFragmentIntent());
         mDvrPlayer.setOnContentBlockedListener(
                 new DvrPlayer.OnContentBlockedListener() {
                     @Override
@@ -231,6 +231,10 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
                                                         .setOnPinCheckListener(null);
                                                 if (checked) {
                                                     mPinChecked = true;
+                                                    if (mProgram != null) {
+                                                        DvrUiHelper.setProgramUnlocked(
+                                                                mProgram.getId());
+                                                    }
                                                     mTvView.unblockContent(contentRating);
                                                     mBlockScreenView.setVisibility(View.GONE);
                                                     getActivity()
@@ -272,7 +276,7 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
         mAudioManagerHelper = new AudioManagerHelper(getActivity(), mDvrPlayer.getView());
         if (mProgram != null) {
             setUpRows();
-            preparePlayback(getActivity().getIntent());
+            preparePlayback(getFragmentIntent());
         }
     }
 
@@ -298,6 +302,7 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
         if (DEBUG) {
             Log.d(TAG, "onDestroy");
         }
+        DvrUiHelper.clearUnlockedPrograms();
         mPlaybackControlHelper.unregisterCallback();
         mMediaSessionHelper.release();
         mAudioManagerHelper.abandonAudioFocus();
@@ -309,6 +314,7 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
     /** Passes the intent to the fragment. */
     public void onNewIntent(Intent intent) {
         if (mDvrDataManager.isRecordedProgramLoadFinished() && handleIntent(intent, false)) {
+            mPinChecked = checkPinChecked(intent);
             preparePlayback(intent);
         }
     }
@@ -551,5 +557,24 @@ public class DvrPlaybackOverlayFragment extends PlaybackFragment {
         public long getId(BaseProgram item) {
             return item.getId();
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private Intent getFragmentIntent() {
+        Activity activity = getActivity();
+        return activity != null ? activity.getIntent() : null;
+    }
+
+    private boolean checkPinChecked(Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+        boolean pinChecked =
+                intent.getBooleanExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_PIN_CHECKED, false);
+        if (!pinChecked) {
+            return false;
+        }
+        long programId = intent.getLongExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_ID, -1);
+        return DvrUiHelper.isProgramUnlocked(programId);
     }
 }
