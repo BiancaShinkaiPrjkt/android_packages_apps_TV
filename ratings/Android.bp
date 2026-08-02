@@ -20,5 +20,5 @@ android_library {
     name: "tv-ratings-resources",
     sdk_version: "system_current",
     resource_dirs: ["res"],
-    min_sdk_version: "23",
+    min_sdk_version: "24",
 }
