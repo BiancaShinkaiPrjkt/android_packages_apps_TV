@@ -79,6 +79,7 @@ import com.android.tv.util.Utils;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -89,6 +90,23 @@ public class DvrUiHelper {
     private static final String TAG = "DvrUiHelper";
 
     private static ProgressDialog sProgressDialog = null;
+
+    private static final Set<Long> sUnlockedPrograms =
+            Collections.synchronizedSet(new HashSet<>());
+
+    public static void setProgramUnlocked(long programId) {
+        if (programId != -1) {
+            sUnlockedPrograms.add(programId);
+        }
+    }
+
+    public static boolean isProgramUnlocked(long programId) {
+        return programId != -1 && sUnlockedPrograms.contains(programId);
+    }
+
+    public static void clearUnlockedPrograms() {
+        sUnlockedPrograms.clear();
+    }
 
     /**
      * Checks if the storage status is good for recording and shows error messages if needed.
@@ -399,6 +417,9 @@ public class DvrUiHelper {
         intent.putExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_ID, programId);
         if (seekTimeMs != TvInputManager.TIME_SHIFT_INVALID_TIME) {
             intent.putExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_SEEK_TIME, seekTimeMs);
+        }
+        if (pinChecked) {
+            setProgramUnlocked(programId);
         }
         intent.putExtra(Utils.EXTRA_KEY_RECORDED_PROGRAM_PIN_CHECKED, pinChecked);
         context.startActivity(intent);
