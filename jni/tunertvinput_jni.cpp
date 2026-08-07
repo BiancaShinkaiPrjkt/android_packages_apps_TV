@@ -62,8 +62,9 @@ JNIEXPORT jboolean JNICALL
   } else {
     dvbManager = it->second;
   }
-  int res = dvbManager->tune(env, thiz, frequency,
-                             env->GetStringUTFChars(modulation, 0), timeout_ms);
+  const char *modStr = env->GetStringUTFChars(modulation, 0);
+  int res = dvbManager->tune(env, thiz, frequency, modStr, timeout_ms);
+  env->ReleaseStringUTFChars(modulation, modStr);
   return (res == 0);
 }
 
@@ -85,8 +86,10 @@ JNIEXPORT jboolean JNICALL
     } else {
         dvbManager = it->second;
     }
+    const char *modStr = env->GetStringUTFChars(modulation, 0);
     int res = dvbManager->tune(env, thiz, deliverySystemType, frequency,
-                env->GetStringUTFChars(modulation, 0), timeout_ms);
+                modStr, timeout_ms);
+    env->ReleaseStringUTFChars(modulation, modStr);
     return (res == 0);
 }
 
