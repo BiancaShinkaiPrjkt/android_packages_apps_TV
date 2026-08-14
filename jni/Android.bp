@@ -28,7 +28,7 @@ cc_library_shared {
         "-Wall",
         "-Werror",
     ],
-    sdk_version: "23",
+    sdk_version: "24",
     stl: "c++_static",
     header_libs: ["jni_headers"],
     shared_libs: ["liblog"],

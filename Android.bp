@@ -51,7 +51,7 @@ java_defaults {
     product_specific: true,
 
     sdk_version: "system_current",
-    min_sdk_version: "23", // M
+    min_sdk_version: "24", // M
 
     resource_dirs: [
         "res",
