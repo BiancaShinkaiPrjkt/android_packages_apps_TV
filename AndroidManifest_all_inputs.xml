@@ -35,7 +35,8 @@
         <provider android:name="com.android.tv.search.LocalSearchProvider"
             android:authorities="com.android.tv.search"
             android:enabled="true"
-            android:exported="true">
+            android:exported="true"
+            android:permission="android.permission.GLOBAL_SEARCH">
             <meta-data android:name="SupportedSwitchActionType"
                 android:value="CHANNEL|TVINPUT"/>
         </provider>
